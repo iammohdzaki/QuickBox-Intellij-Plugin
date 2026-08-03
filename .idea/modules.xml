@@ -5,9 +5,9 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/IntelliJ_Plugin_with_Compose.iml" filepath="$PROJECT_DIR$/.idea/modules/IntelliJ_Plugin_with_Compose.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/IntelliJ_Plugin_with_Compose.main.iml" filepath="$PROJECT_DIR$/.idea/modules/IntelliJ_Plugin_with_Compose.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/IntelliJ_Plugin_with_Compose.test.iml" filepath="$PROJECT_DIR$/.idea/modules/IntelliJ_Plugin_with_Compose.test.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.onekore.quickbox.IntelliJ_Plugin_with_Compose.iml" filepath="$PROJECT_DIR$/.idea/modules/com.onekore.quickbox.IntelliJ_Plugin_with_Compose.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.onekore.quickbox.IntelliJ_Plugin_with_Compose.main.iml" filepath="$PROJECT_DIR$/.idea/modules/com.onekore.quickbox.IntelliJ_Plugin_with_Compose.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.onekore.quickbox.IntelliJ_Plugin_with_Compose.test.iml" filepath="$PROJECT_DIR$/.idea/modules/com.onekore.quickbox.IntelliJ_Plugin_with_Compose.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/QuickBox.iml" filepath="$PROJECT_DIR$/.idea/modules/QuickBox.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/QuickBox.main.iml" filepath="$PROJECT_DIR$/.idea/modules/QuickBox.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/QuickBox.test.iml" filepath="$PROJECT_DIR$/.idea/modules/QuickBox.test.iml" />
     </modules>
   </component>
 </project>
