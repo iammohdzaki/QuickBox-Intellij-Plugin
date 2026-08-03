@@ -174,6 +174,27 @@ fun QuickBoxApp(
             }
         }
 
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            BasicText(
+                "Type:",
+                style = TextStyle(color = AppTheme.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            )
+            TabItem("All", "", state.typeFilter == com.quickbox.presentation.TypeFilter.ALL) {
+                onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.ALL))
+            }
+            TabItem("Gists", "", state.typeFilter == com.quickbox.presentation.TypeFilter.GISTS) {
+                onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.GISTS))
+            }
+            TabItem("Local Snippets", "", state.typeFilter == com.quickbox.presentation.TypeFilter.SNIPPETS) {
+                onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.SNIPPETS))
+            }
+            TabItem("Links", "", state.typeFilter == com.quickbox.presentation.TypeFilter.LINKS) {
+                onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.LINKS))
+            }
+        }
+
         Spacer(modifier = Modifier.height(16.dp))
 
         if (state.filteredItems.isEmpty()) {
@@ -183,9 +204,14 @@ fun QuickBoxApp(
                         QuickBoxBundle.message("msg.empty.state"),
                         style = TextStyle(color = AppTheme.textSecondary, fontSize = 14.sp)
                     )
-                } else {
+                } else if (state.searchQuery.isNotEmpty()) {
                     BasicText(
                         QuickBoxBundle.message("msg.no.results", state.searchQuery),
+                        style = TextStyle(color = AppTheme.textSecondary, fontSize = 14.sp)
+                    )
+                } else {
+                    BasicText(
+                        "No items match the selected filters.",
                         style = TextStyle(color = AppTheme.textSecondary, fontSize = 14.sp)
                     )
                 }

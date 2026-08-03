@@ -11,6 +11,7 @@ data class QuickBoxUiState(
     val searchQuery: String = "",
     val scopeFilter: ScopeFilter = ScopeFilter.ALL,
     val sortFilter: SortFilter = SortFilter.RECENT,
+    val typeFilter: TypeFilter = TypeFilter.ALL,
     val isAdding: Boolean = false,
     val addType: AddType = AddType.SNIPPET
 ) {
@@ -20,6 +21,16 @@ data class QuickBoxUiState(
             if (scopeFilter != ScopeFilter.ALL) {
                 val targetScope = if (scopeFilter == ScopeFilter.PROJECT) ItemScope.PROJECT else ItemScope.GLOBAL
                 result = result.filter { it.scope == targetScope }
+            }
+            if (typeFilter != TypeFilter.ALL) {
+                result = result.filter { item ->
+                    when (typeFilter) {
+                        TypeFilter.GISTS -> item is QuickItem.Snippet && item.gistUrl != null
+                        TypeFilter.SNIPPETS -> item is QuickItem.Snippet && item.gistUrl == null
+                        TypeFilter.LINKS -> item is QuickItem.Link
+                        TypeFilter.ALL -> true
+                    }
+                }
             }
             if (searchQuery.isNotBlank()) {
                 val query = searchQuery.lowercase()
@@ -47,6 +58,7 @@ data class QuickBoxUiState(
 enum class AddType { SNIPPET, LINK }
 enum class ScopeFilter { ALL, PROJECT, GLOBAL }
 enum class SortFilter { RECENT, OLDEST, A_Z }
+enum class TypeFilter { ALL, GISTS, SNIPPETS, LINKS }
 
 /**
  * Represents all possible actions a user can take in the UI.
@@ -55,6 +67,7 @@ sealed interface QuickBoxIntent {
     data class SearchQueryChanged(val query: String) : QuickBoxIntent
     data class ScopeFilterChanged(val filter: ScopeFilter) : QuickBoxIntent
     data class SortFilterChanged(val filter: SortFilter) : QuickBoxIntent
+    data class TypeFilterChanged(val filter: TypeFilter) : QuickBoxIntent
     object ToggleAddMode : QuickBoxIntent
     data class AddTypeChanged(val type: AddType) : QuickBoxIntent
     data class SaveItem(val codeOrUrl: String, val language: String = "text", val scope: ItemScope = ItemScope.PROJECT, val saveToGist: Boolean = false) : QuickBoxIntent

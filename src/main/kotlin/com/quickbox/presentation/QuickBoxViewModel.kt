@@ -57,6 +57,7 @@ class QuickBoxViewModel(private val project: Project) {
             is QuickBoxIntent.SearchQueryChanged -> _state.update { it.copy(searchQuery = intent.query) }
             is QuickBoxIntent.ScopeFilterChanged -> _state.update { it.copy(scopeFilter = intent.filter) }
             is QuickBoxIntent.SortFilterChanged -> _state.update { it.copy(sortFilter = intent.filter) }
+            is QuickBoxIntent.TypeFilterChanged -> _state.update { it.copy(typeFilter = intent.filter) }
             is QuickBoxIntent.ToggleAddMode -> _state.update { it.copy(isAdding = !it.isAdding) }
             is QuickBoxIntent.AddTypeChanged -> _state.update { it.copy(addType = intent.type) }
             is QuickBoxIntent.SaveItem -> {

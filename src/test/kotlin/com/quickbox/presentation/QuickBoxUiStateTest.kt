@@ -39,7 +39,11 @@ class QuickBoxUiStateTest {
 
     @Test
     fun testScopeFiltering() {
-        val state = QuickBoxUiState(items = sampleItems, scopeFilter = ScopeFilter.PROJECT)
+        val state = QuickBoxUiState(
+            items = sampleItems, 
+            scopeFilter = ScopeFilter.PROJECT,
+            typeFilter = TypeFilter.ALL
+        )
         val filtered = state.filteredItems
         
         assertEquals("Should only return project items", 2, filtered.size)
@@ -48,7 +52,11 @@ class QuickBoxUiStateTest {
 
     @Test
     fun testSearchFiltering() {
-        val state = QuickBoxUiState(items = sampleItems, searchQuery = "github")
+        val state = QuickBoxUiState(
+            items = sampleItems, 
+            searchQuery = "github",
+            typeFilter = TypeFilter.ALL
+        )
         val filtered = state.filteredItems
         
         assertEquals("Should find the github link", 1, filtered.size)
@@ -57,7 +65,11 @@ class QuickBoxUiStateTest {
 
     @Test
     fun testSortingRecent() {
-        val state = QuickBoxUiState(items = sampleItems, sortFilter = SortFilter.RECENT)
+        val state = QuickBoxUiState(
+            items = sampleItems, 
+            sortFilter = SortFilter.RECENT,
+            typeFilter = TypeFilter.ALL
+        )
         val filtered = state.filteredItems
         
         // 3000L, 2000L, 1000L
@@ -68,7 +80,11 @@ class QuickBoxUiStateTest {
 
     @Test
     fun testSortingOldest() {
-        val state = QuickBoxUiState(items = sampleItems, sortFilter = SortFilter.OLDEST)
+        val state = QuickBoxUiState(
+            items = sampleItems, 
+            sortFilter = SortFilter.OLDEST,
+            typeFilter = TypeFilter.ALL
+        )
         val filtered = state.filteredItems
         
         // 1000L, 2000L, 3000L
