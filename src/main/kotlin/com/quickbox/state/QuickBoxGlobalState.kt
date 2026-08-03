@@ -29,6 +29,7 @@ class QuickBoxGlobalState : PersistentStateComponent<QuickBoxGlobalState.MyState
         var url: String = ""
         var title: String = ""
         var autoTags: String = ""
+        var gistUrl: String = ""
     }
 
     private val _items = MutableStateFlow<List<QuickItem>>(emptyList())
@@ -46,6 +47,7 @@ class QuickBoxGlobalState : PersistentStateComponent<QuickBoxGlobalState.MyState
                     stateItem.type = "snippet"
                     stateItem.code = item.code
                     stateItem.languageId = item.languageId
+                    stateItem.gistUrl = item.gistUrl ?: ""
                 }
                 is QuickItem.Link -> {
                     stateItem.type = "link"
@@ -68,7 +70,8 @@ class QuickBoxGlobalState : PersistentStateComponent<QuickBoxGlobalState.MyState
                     autoTags = tags,
                     scope = com.quickbox.domain.ItemScope.GLOBAL,
                     code = stateItem.code,
-                    languageId = stateItem.languageId
+                    languageId = stateItem.languageId,
+                    gistUrl = stateItem.gistUrl.takeIf { it.isNotBlank() }
                 )
                 "link" -> QuickItem.Link(
                     id = stateItem.id,
@@ -84,16 +87,19 @@ class QuickBoxGlobalState : PersistentStateComponent<QuickBoxGlobalState.MyState
         _items.value = loadedItems
     }
 
-    override fun addSnippet(code: String, languageId: String) {
+    override fun addSnippet(code: String, languageId: String): String {
+        val id = UUID.randomUUID().toString()
         val snippet = QuickItem.Snippet(
-            id = UUID.randomUUID().toString(),
+            id = id,
             timestamp = System.currentTimeMillis(),
             autoTags = listOf(languageId),
             scope = com.quickbox.domain.ItemScope.GLOBAL,
             code = code,
-            languageId = languageId
+            languageId = languageId,
+            gistUrl = null
         )
         _items.value = listOf(snippet) + _items.value
+        return id
     }
 
     override fun addLink(url: String) {
@@ -132,6 +138,14 @@ class QuickBoxGlobalState : PersistentStateComponent<QuickBoxGlobalState.MyState
         _items.value = _items.value.map { item ->
             if (item.id == id && item is QuickItem.Link) {
                 item.copy(title = title)
+            } else item
+        }
+    }
+
+    override fun updateGistUrl(id: String, gistUrl: String) {
+        _items.value = _items.value.map { item ->
+            if (item.id == id && item is QuickItem.Snippet) {
+                item.copy(gistUrl = gistUrl)
             } else item
         }
     }

@@ -61,7 +61,18 @@ class QuickBoxViewModel(private val project: Project) {
             is QuickBoxIntent.SaveItem -> {
                 val repo = if (intent.scope == ItemScope.PROJECT) projectRepository else globalRepository
                 if (state.value.addType == AddType.SNIPPET) {
-                    repo.addSnippet(intent.codeOrUrl, intent.language)
+                    val id = repo.addSnippet(intent.codeOrUrl, intent.language)
+                    if (intent.saveToGist) {
+                        scope.launch {
+                            val gistUrl = service<com.quickbox.service.GistService>().createGist("snippet.${intent.language}", intent.codeOrUrl, false)
+                            if (gistUrl != null) {
+                                repo.updateGistUrl(id, gistUrl)
+                                notifyUser("Snippet uploaded to GitHub Gist")
+                            } else {
+                                notifyUser("Failed to upload snippet to GitHub Gist")
+                            }
+                        }
+                    }
                 } else {
                     repo.addLink(intent.codeOrUrl)
                 }
@@ -89,6 +100,12 @@ class QuickBoxViewModel(private val project: Project) {
                 val selection = StringSelection(intent.text)
                 Toolkit.getDefaultToolkit().systemClipboard.setContents(selection, selection)
                 notifyUser("Copied to clipboard")
+            }
+            is QuickBoxIntent.OpenUrl -> {
+                com.intellij.ide.BrowserUtil.browse(intent.url)
+            }
+            is QuickBoxIntent.OpenSettings -> {
+                com.intellij.openapi.options.ShowSettingsUtil.getInstance().showSettingsDialog(project, com.quickbox.settings.QuickBoxSettingsConfigurable::class.java)
             }
         }
     }

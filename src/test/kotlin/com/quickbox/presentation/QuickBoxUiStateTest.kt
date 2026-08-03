@@ -15,7 +15,8 @@ class QuickBoxUiStateTest {
             languageId = "kotlin",
             scope = ItemScope.PROJECT,
             timestamp = 1000L,
-            autoTags = emptyList()
+            autoTags = emptyList(),
+            gistUrl = null
         ),
         QuickItem.Link(
             id = UUID.randomUUID().toString(),
@@ -31,7 +32,8 @@ class QuickBoxUiStateTest {
             languageId = "python",
             scope = ItemScope.PROJECT,
             timestamp = 3000L,
-            autoTags = emptyList()
+            autoTags = emptyList(),
+            gistUrl = null
         )
     )
 

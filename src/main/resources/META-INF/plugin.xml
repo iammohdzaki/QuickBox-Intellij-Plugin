@@ -19,6 +19,11 @@
         <projectService serviceImplementation="com.quickbox.presentation.QuickBoxViewModel"/>
         <applicationService serviceImplementation="com.quickbox.state.QuickBoxGlobalState"/>
         <applicationService serviceImplementation="com.quickbox.service.LinkMetadataService"/>
+        <applicationService serviceImplementation="com.quickbox.service.GistService"/>
+        
+        <applicationConfigurable instance="com.quickbox.settings.QuickBoxSettingsConfigurable"
+                                 id="com.quickbox.settings.QuickBoxSettingsConfigurable"
+                                 displayName="QuickBox"/>
     </extensions>
 
     <actions>

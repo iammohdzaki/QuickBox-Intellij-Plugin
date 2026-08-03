@@ -14,7 +14,8 @@ sealed class QuickItem {
         override val autoTags: List<String>,
         override val scope: ItemScope,
         val code: String, 
-        val languageId: String
+        val languageId: String,
+        val gistUrl: String? = null
     ) : QuickItem()
 
     data class Link(

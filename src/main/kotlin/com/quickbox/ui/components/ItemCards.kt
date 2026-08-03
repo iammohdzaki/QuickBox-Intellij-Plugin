@@ -48,6 +48,10 @@ fun SnippetCard(snippet: QuickItem.Snippet, onIntent: (QuickBoxIntent) -> Unit, 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 BasicText(snippet.languageId.uppercase(), style = TextStyle(color = AppTheme.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold))
                 Row {
+                    if (snippet.gistUrl != null) {
+                        CardActionButton("Gist", AppTheme.accent) { onIntent(QuickBoxIntent.OpenUrl(snippet.gistUrl)) }
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
                     CardActionButton(QuickBoxBundle.message("action.copy"), AppTheme.accent) { onIntent(QuickBoxIntent.CopyItem(snippet.code)) }
                     Spacer(modifier = Modifier.width(8.dp))
                     CardActionButton(QuickBoxBundle.message("action.delete"), Color(0xFFE55353)) { 

@@ -57,8 +57,10 @@ sealed interface QuickBoxIntent {
     data class SortFilterChanged(val filter: SortFilter) : QuickBoxIntent
     object ToggleAddMode : QuickBoxIntent
     data class AddTypeChanged(val type: AddType) : QuickBoxIntent
-    data class SaveItem(val codeOrUrl: String, val language: String = "text", val scope: ItemScope = ItemScope.PROJECT) : QuickBoxIntent
+    data class SaveItem(val codeOrUrl: String, val language: String = "text", val scope: ItemScope = ItemScope.PROJECT, val saveToGist: Boolean = false) : QuickBoxIntent
     data class UpdateItem(val id: String, val type: AddType, val codeOrUrl: String, val language: String = "text") : QuickBoxIntent
     data class DeleteItem(val id: String) : QuickBoxIntent
     data class CopyItem(val text: String) : QuickBoxIntent
+    data class OpenUrl(val url: String) : QuickBoxIntent
+    object OpenSettings : QuickBoxIntent
 }
