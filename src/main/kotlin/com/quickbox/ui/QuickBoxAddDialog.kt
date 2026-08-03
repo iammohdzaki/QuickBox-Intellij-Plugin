@@ -166,22 +166,24 @@ fun AddDialogApp(viewModel: QuickBoxViewModel, editItem: QuickItem?, onClose: ()
                     )
                 }
                 Spacer(modifier = Modifier.height(12.dp))
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { if (hasGistToken) saveToGist = !saveToGist }) {
-                    Box(modifier = Modifier.size(16.dp).border(1.dp, AppTheme.border, RoundedCornerShape(4.dp)).background(if (saveToGist) AppTheme.accent else Color.Transparent), contentAlignment = Alignment.Center) {
-                        if (saveToGist) BasicText("✓", style = TextStyle(color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold))
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    BasicText("Save to GitHub Gist", style = TextStyle(color = if (hasGistToken) AppTheme.textPrimary else AppTheme.textSecondary, fontSize = 12.sp))
-                    if (!hasGistToken) {
+                if (editItem == null) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { if (hasGistToken) saveToGist = !saveToGist }) {
+                        Box(modifier = Modifier.size(16.dp).border(1.dp, AppTheme.border, RoundedCornerShape(4.dp)).background(if (saveToGist) AppTheme.accent else Color.Transparent), contentAlignment = Alignment.Center) {
+                            if (saveToGist) BasicText("✓", style = TextStyle(color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold))
+                        }
                         Spacer(modifier = Modifier.width(8.dp))
-                        BasicText(
-                            "(Configure Token in Settings)", 
-                            style = TextStyle(color = AppTheme.textSecondary, fontSize = 10.sp, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline),
-                            modifier = Modifier.clickable {
-                                viewModel.onIntent(QuickBoxIntent.OpenSettings)
-                                onClose()
-                            }
-                        )
+                        BasicText("Save to GitHub Gist", style = TextStyle(color = if (hasGistToken) AppTheme.textPrimary else AppTheme.textSecondary, fontSize = 12.sp))
+                        if (!hasGistToken) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            BasicText(
+                                "(Configure Token in Settings)", 
+                                style = TextStyle(color = AppTheme.textSecondary, fontSize = 10.sp, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline),
+                                modifier = Modifier.clickable {
+                                    viewModel.onIntent(QuickBoxIntent.OpenSettings)
+                                    onClose()
+                                }
+                            )
+                        }
                     }
                 }
             }

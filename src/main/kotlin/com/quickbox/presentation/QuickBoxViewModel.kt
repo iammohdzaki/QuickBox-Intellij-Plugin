@@ -6,6 +6,7 @@ import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
 import com.intellij.openapi.project.Project
 import com.quickbox.domain.ItemScope
+import com.quickbox.domain.QuickItem
 import com.quickbox.state.QuickBoxGlobalState
 import com.quickbox.state.QuickBoxState
 import kotlinx.coroutines.CoroutineScope
@@ -92,6 +93,13 @@ class QuickBoxViewModel(private val project: Project) {
                 }
             }
             is QuickBoxIntent.DeleteItem -> {
+                val item = state.value.items.find { it.id == intent.id }
+                if (item is QuickItem.Snippet && item.gistUrl != null) {
+                    scope.launch {
+                        service<com.quickbox.service.GistService>().deleteGist(item.gistUrl)
+                        notifyUser("Gist deleted from GitHub")
+                    }
+                }
                 projectRepository.deleteItem(intent.id)
                 globalRepository.deleteItem(intent.id)
                 notifyUser("Item deleted from QuickBox")

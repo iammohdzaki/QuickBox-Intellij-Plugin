@@ -72,4 +72,19 @@ class GistService {
         }
         return@withContext null
     }
+
+    suspend fun deleteGist(gistUrl: String) = withContext(Dispatchers.IO) {
+        val token = getToken() ?: return@withContext
+        val gistId = gistUrl.substringAfterLast("/")
+        try {
+            val url = URL("https://api.github.com/gists/$gistId")
+            val connection = url.openConnection() as HttpURLConnection
+            connection.requestMethod = "DELETE"
+            connection.setRequestProperty("Authorization", "token $token")
+            connection.setRequestProperty("Accept", "application/vnd.github.v3+json")
+            connection.responseCode
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
 }
