@@ -33,10 +33,7 @@
                 description="Launch the QuickBox floating window"
                 icon="/icons/quickBoxIcon.svg">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
-            <add-to-group group-id="MainToolBar" anchor="last"/>
-            <add-to-group group-id="NavBarToolBar" anchor="last"/>
-            <add-to-group group-id="RightToolbarSideGroup" anchor="first"/>
-            <add-to-group group-id="ToolbarRunGroup" anchor="last"/>
+            <add-to-group group-id="MainToolbarRight" anchor="last"/>
             <keyboard-shortcut keymap="$default" first-keystroke="shift ctrl SPACE"/>
         </action>
 
