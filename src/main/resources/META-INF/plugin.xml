@@ -29,6 +29,8 @@
                 icon="com.quickbox.ui.QuickBoxIcons.ActionIcon">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
             <add-to-group group-id="MainToolBar" anchor="last"/>
+            <add-to-group group-id="NavBarToolBar" anchor="last"/>
+            <add-to-group group-id="RightToolbarSideGroup" anchor="last"/>
             <keyboard-shortcut keymap="$default" first-keystroke="shift ctrl SPACE"/>
         </action>
 
