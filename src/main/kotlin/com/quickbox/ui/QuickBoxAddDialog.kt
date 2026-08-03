@@ -85,8 +85,15 @@ fun AddDialogApp(viewModel: QuickBoxViewModel, editItem: QuickItem?, onClose: ()
     val initialLang = (editItem as? QuickItem.Snippet)?.languageId ?: ""
     var inputLang by remember { mutableStateOf(initialLang) }
     
-    val hasGistToken = remember { com.intellij.openapi.components.service<com.quickbox.service.GistService>().getToken() != null }
+    val gistService = remember { com.intellij.openapi.components.service<com.quickbox.service.GistService>() }
+    var hasGistToken by remember { mutableStateOf(false) }
     var saveToGist by remember { mutableStateOf(false) }
+    
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            hasGistToken = gistService.getToken() != null
+        }
+    }
 
     Column(modifier = Modifier.fillMaxSize().background(AppTheme.bg).padding(16.dp)) {
         
