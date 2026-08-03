@@ -14,6 +14,9 @@
 <p>QuickBox is an ultra-fast, visually stunning snippet and link manager built directly into your IntelliJ IDE using JetBrains Compose. Stop losing track of important commands, API keys, and reference documentation links. Automatically sync your most important code snippets to GitHub Gists.</p>
 <!-- Plugin description end -->
 
+<br>
+<img src="images/quickbox.png" alt="QuickBox UI Screenshot" width="800"/>
+
 </div>
 
 <br>
