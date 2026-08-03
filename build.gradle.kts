@@ -45,9 +45,14 @@ dependencies {
     testImplementation(libs.jewelstandalone)
     // TODO Remove once [https://youtrack.jetbrains.com/issue/JEWEL-1263] is fixed
     testRuntimeOnly("net.java.dev.jna:jna-platform:5.17.0")
-    // Workaround for running tests on Windows and Linux
     // It provides necessary Skiko runtime native binaries
     testImplementation(libs.skikoAwtRuntimeAll)
+
+    implementation(libs.jewelstandalone) {
+        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core")
+        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core-jvm")
+        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-jdk8")
+    }
 
     intellijPlatform {
         intellijIdea(providers.gradleProperty("platformVersion"))

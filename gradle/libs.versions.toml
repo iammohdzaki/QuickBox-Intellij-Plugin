@@ -19,6 +19,8 @@ opentest4j = { group = "org.opentest4j", name = "opentest4j", version.ref = "ope
 hamcrest = { group = "org.hamcrest", name = "hamcrest", version.ref = "hamcrest" }
 composeuitest = { group = "org.jetbrains.compose.ui", name = "ui-test-junit4-desktop", version.ref = "composeuitest" }
 jewelstandalone = { group = "org.jetbrains.jewel", name = "jewel-int-ui-standalone", version.ref = "jewelstandalone" }
+jewelCore = { group = "org.jetbrains.jewel", name = "jewel-ui", version.ref = "jewelstandalone" }
+jewelIdeLafBridge = { group = "org.jetbrains.jewel", name = "jewel-ide-laf-bridge", version.ref = "jewelstandalone" }
 skikoAwtRuntimeAll = { group = "org.jetbrains.skiko", name = "skiko-awt-runtime-all", version.ref = "skikoAwtRuntimeAll" }
 
 
