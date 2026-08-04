@@ -12,7 +12,7 @@ class QuickBoxWindow(project: Project) {
         val parentFrame = WindowManager.getInstance().getFrame(project)
 
         val panel = QuickBoxPanel(project)
-        panel.preferredSize = Dimension(800, 600)
+        panel.preferredSize = Dimension(1000, 750)
 
         frame.contentPane = panel
         frame.pack()

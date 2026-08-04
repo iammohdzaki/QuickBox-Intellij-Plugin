@@ -9,9 +9,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import java.io.OutputStreamWriter
-import java.net.HttpURLConnection
-import java.net.URL
+import com.quickbox.network.NetworkClient
+import com.quickbox.network.ApiConstants
+import com.quickbox.domain.QuickItem
+import com.quickbox.domain.ItemScope
+import java.time.Instant
 
 @Service(Service.Level.APP)
 class GistService {
@@ -36,14 +38,6 @@ class GistService {
         val token = getToken() ?: return@withContext null
         
         try {
-            val url = URL("https://api.github.com/gists")
-            val connection = url.openConnection() as HttpURLConnection
-            connection.requestMethod = "POST"
-            connection.setRequestProperty("Authorization", "token $token")
-            connection.setRequestProperty("Accept", "application/vnd.github.v3+json")
-            connection.setRequestProperty("Content-Type", "application/json")
-            connection.doOutput = true
-
             // Build JSON manually using Gson
             val filesJson = JsonObject()
             val fileContentJson = JsonObject()
@@ -58,15 +52,19 @@ class GistService {
             payload.addProperty("public", isPublic)
             payload.add("files", filesJson)
 
-            OutputStreamWriter(connection.outputStream).use { writer ->
-                writer.write(payload.toString())
-            }
+            val headers = mapOf(
+                ApiConstants.HEADER_AUTHORIZATION to "token $token",
+                ApiConstants.HEADER_ACCEPT to ApiConstants.ACCEPT_GITHUB_V3_JSON
+            )
 
-            if (connection.responseCode in 200..299) {
-                val response = connection.inputStream.bufferedReader().use { it.readText() }
-                val jsonResponse = JsonParser.parseString(response).asJsonObject
-                return@withContext if (jsonResponse.has("html_url")) jsonResponse.get("html_url").asString else null
-            }
+            val response = NetworkClient.post(
+                url = ApiConstants.GISTS_ENDPOINT,
+                payload = payload.toString(),
+                headers = headers
+            )
+
+            val jsonResponse = JsonParser.parseString(response).asJsonObject
+            return@withContext if (jsonResponse.has("html_url")) jsonResponse.get("html_url").asString else null
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -77,14 +75,78 @@ class GistService {
         val token = getToken() ?: return@withContext
         val gistId = gistUrl.substringAfterLast("/")
         try {
-            val url = URL("https://api.github.com/gists/$gistId")
-            val connection = url.openConnection() as HttpURLConnection
-            connection.requestMethod = "DELETE"
-            connection.setRequestProperty("Authorization", "token $token")
-            connection.setRequestProperty("Accept", "application/vnd.github.v3+json")
-            connection.responseCode
+            val headers = mapOf(
+                ApiConstants.HEADER_AUTHORIZATION to "token $token",
+                ApiConstants.HEADER_ACCEPT to ApiConstants.ACCEPT_GITHUB_V3_JSON
+            )
+            NetworkClient.delete(
+                url = "${ApiConstants.GISTS_ENDPOINT}/$gistId",
+                headers = headers
+            )
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    suspend fun fetchAllGists(): List<QuickItem.Snippet> = withContext(Dispatchers.IO) {
+        val token = getToken() ?: return@withContext emptyList()
+        val snippets = mutableListOf<QuickItem.Snippet>()
+        
+        try {
+            val headers = mapOf(
+                ApiConstants.HEADER_AUTHORIZATION to "token $token",
+                ApiConstants.HEADER_ACCEPT to ApiConstants.ACCEPT_GITHUB_V3_JSON
+            )
+            val response = NetworkClient.get(
+                url = ApiConstants.GISTS_ENDPOINT,
+                headers = headers
+            )
+            
+            val jsonArray = JsonParser.parseString(response).asJsonArray
+            for (element in jsonArray) {
+                val gistObj = element.asJsonObject
+                val gistId = gistObj.get("id").asString
+                val htmlUrl = gistObj.get("html_url").asString
+                val updatedAt = gistObj.get("updated_at").asString
+                val filesObj = gistObj.getAsJsonObject("files")
+                
+                val firstFileKey = filesObj.keySet().firstOrNull() ?: continue
+                val fileObj = filesObj.getAsJsonObject(firstFileKey)
+                val fileName = fileObj.get("filename").asString
+                val rawUrl = fileObj.get("raw_url").asString
+                
+                val code = try {
+                    NetworkClient.get(rawUrl, mapOf(ApiConstants.HEADER_AUTHORIZATION to "token $token"))
+                } catch (e: Exception) {
+                    "// Failed to fetch content"
+                }
+                
+                val timestamp = try {
+                    Instant.parse(updatedAt).toEpochMilli()
+                } catch (e: Exception) {
+                    System.currentTimeMillis()
+                }
+                
+                val ext = fileName.substringAfterLast('.', "")
+                val tags = mutableListOf("gist")
+                if (ext.isNotBlank()) tags.add(ext)
+
+                snippets.add(
+                    QuickItem.Snippet(
+                        id = "gist-$gistId",
+                        timestamp = timestamp,
+                        autoTags = tags,
+                        scope = ItemScope.GLOBAL,
+                        code = code,
+                        languageId = ext,
+                        gistUrl = htmlUrl
+                    )
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        
+        return@withContext snippets
     }
 }

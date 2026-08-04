@@ -4,9 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
@@ -102,6 +102,32 @@ fun QuickBoxApp(
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
+            
+            if (state.hasGitHubToken) {
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .background(Color(0xFF238636).copy(alpha = if (state.isSyncing) 0.6f else 1f), RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(8.dp))
+                        .let { if (state.isSyncing) it else it.clickable(onClick = { onIntent(QuickBoxIntent.SyncGists) }) }
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (state.isSyncing) {
+                            org.jetbrains.jewel.ui.component.CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                        }
+                        BasicText(
+                            if (state.isSyncing) "Syncing..." else "Sync Gists",
+                            style = TextStyle(color = Color.White, fontWeight = FontWeight.SemiBold)
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+            }
             Box(
                 modifier = Modifier
                     .height(36.dp)
@@ -181,17 +207,14 @@ fun QuickBoxApp(
                 "Type:",
                 style = TextStyle(color = AppTheme.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             )
-            TabItem("All", "", state.typeFilter == com.quickbox.presentation.TypeFilter.ALL) {
-                onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.ALL))
-            }
-            TabItem("Gists", "", state.typeFilter == com.quickbox.presentation.TypeFilter.GISTS) {
-                onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.GISTS))
-            }
             TabItem("Local Snippets", "", state.typeFilter == com.quickbox.presentation.TypeFilter.SNIPPETS) {
                 onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.SNIPPETS))
             }
             TabItem("Links", "", state.typeFilter == com.quickbox.presentation.TypeFilter.LINKS) {
                 onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.LINKS))
+            }
+            TabItem("Gists", "", state.typeFilter == com.quickbox.presentation.TypeFilter.GISTS) {
+                onIntent(QuickBoxIntent.TypeFilterChanged(com.quickbox.presentation.TypeFilter.GISTS))
             }
         }
 
@@ -217,9 +240,9 @@ fun QuickBoxApp(
                 }
             }
         } else {
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(300.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+            LazyVerticalStaggeredGrid(
+                columns = StaggeredGridCells.Adaptive(300.dp),
+                verticalItemSpacing = 16.dp,
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.fillMaxSize()
             ) {

@@ -36,12 +36,19 @@ class QuickBoxViewModel(private val project: Project) {
     val state: StateFlow<QuickBoxUiState> = _state.asStateFlow()
 
     init {
+        val token = service<com.quickbox.service.GistService>().getToken()
+        _state.update { it.copy(hasGitHubToken = !token.isNullOrBlank()) }
+        
         scope.launch {
             combine(projectRepository.items, globalRepository.items) { proj, glob ->
                 (proj + glob).sortedByDescending { it.timestamp }
             }.collect { items ->
                 _state.update { it.copy(items = items) }
             }
+        }
+        
+        if (!token.isNullOrBlank()) {
+            onIntent(QuickBoxIntent.SyncGists)
         }
     }
 
@@ -115,6 +122,25 @@ class QuickBoxViewModel(private val project: Project) {
             }
             is QuickBoxIntent.OpenSettings -> {
                 com.intellij.openapi.options.ShowSettingsUtil.getInstance().showSettingsDialog(project, com.quickbox.settings.QuickBoxSettingsConfigurable::class.java)
+                val token = service<com.quickbox.service.GistService>().getToken()
+                _state.update { it.copy(hasGitHubToken = !token.isNullOrBlank()) }
+            }
+            is QuickBoxIntent.SyncGists -> {
+                if (state.value.isSyncing) return
+                
+                scope.launch {
+                    _state.update { it.copy(isSyncing = true) }
+                    notifyUser("Syncing gists from GitHub...")
+                    try {
+                        val gists = service<com.quickbox.service.GistService>().fetchAllGists()
+                        globalRepository.syncGists(gists)
+                        notifyUser("Successfully synced ${gists.size} gists!")
+                    } catch (e: Exception) {
+                        notifyUser("Failed to sync gists: ${e.message}")
+                    } finally {
+                        _state.update { it.copy(isSyncing = false) }
+                    }
+                }
             }
         }
     }

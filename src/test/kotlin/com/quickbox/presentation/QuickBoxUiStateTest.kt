@@ -6,7 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.util.UUID
 
-class QuickBoxUiStateTest {
+class QuickBoxUiStateTest { // forced rebuild
 
     private val sampleItems = listOf(
         QuickItem.Snippet(

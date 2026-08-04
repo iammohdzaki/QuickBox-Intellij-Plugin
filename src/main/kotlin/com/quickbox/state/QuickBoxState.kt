@@ -157,4 +157,8 @@ class QuickBoxState(private val project: Project) : PersistentStateComponent<Qui
     override fun deleteItem(id: String) {
         _items.value = _items.value.filter { it.id != id }
     }
+
+    override fun syncGists(gists: List<QuickItem.Snippet>) {
+        // Gists are global, not project-specific.
+    }
 }

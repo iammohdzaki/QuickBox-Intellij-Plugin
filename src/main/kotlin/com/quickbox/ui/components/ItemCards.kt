@@ -49,7 +49,7 @@ fun SnippetCard(snippet: QuickItem.Snippet, onIntent: (QuickBoxIntent) -> Unit, 
                 BasicText(snippet.languageId.uppercase(), style = TextStyle(color = AppTheme.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold))
                 Row {
                     if (snippet.gistUrl != null) {
-                        CardActionButton("Gist", AppTheme.accent) { onIntent(QuickBoxIntent.OpenUrl(snippet.gistUrl)) }
+                        CardActionButton("Open", AppTheme.accent) { onIntent(QuickBoxIntent.OpenUrl(snippet.gistUrl)) }
                         Spacer(modifier = Modifier.width(8.dp))
                     }
                     CardActionButton(QuickBoxBundle.message("action.copy"), AppTheme.accent) { onIntent(QuickBoxIntent.CopyItem(snippet.code)) }
@@ -62,8 +62,14 @@ fun SnippetCard(snippet: QuickItem.Snippet, onIntent: (QuickBoxIntent) -> Unit, 
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
+            val codeLines = snippet.code.lines()
+            val displayCode = if (codeLines.size > 10) {
+                codeLines.take(10).joinToString("\n") + "\n..."
+            } else {
+                snippet.code
+            }
             BasicText(
-                text = SyntaxHighlighter.highlight(snippet.code, AppTheme.isDark), 
+                text = SyntaxHighlighter.highlight(displayCode, AppTheme.isDark), 
                 style = TextStyle(color = AppTheme.textPrimary, fontSize = 13.sp, lineHeight = 18.sp, fontFamily = FontFamily.Monospace)
             )
         }
@@ -93,6 +99,8 @@ fun LinkCard(link: QuickItem.Link, onIntent: (QuickBoxIntent) -> Unit, onEdit: (
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 BasicText(QuickBoxBundle.message("card.label.link"), style = TextStyle(color = AppTheme.textSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold))
                 Row {
+                    CardActionButton("Open", AppTheme.accent) { onIntent(QuickBoxIntent.OpenUrl(link.url)) }
+                    Spacer(modifier = Modifier.width(8.dp))
                     CardActionButton(QuickBoxBundle.message("action.copy"), AppTheme.accent) { onIntent(QuickBoxIntent.CopyItem(link.url)) }
                     Spacer(modifier = Modifier.width(8.dp))
                     CardActionButton(QuickBoxBundle.message("action.delete"), Color(0xFFE55353)) { 

@@ -153,4 +153,9 @@ class QuickBoxGlobalState : PersistentStateComponent<QuickBoxGlobalState.MyState
     override fun deleteItem(id: String) {
         _items.value = _items.value.filter { it.id != id }
     }
+
+    override fun syncGists(gists: List<QuickItem.Snippet>) {
+        val existingNonGists = _items.value.filter { !(it is QuickItem.Snippet && it.id.startsWith("gist-")) }
+        _items.value = existingNonGists + gists
+    }
 }

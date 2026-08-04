@@ -5,7 +5,8 @@ import com.intellij.openapi.diagnostic.logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.net.URI
+import com.quickbox.network.NetworkClient
+import com.quickbox.network.ApiConstants
 
 @Service(Service.Level.APP)
 class LinkMetadataService {
@@ -16,12 +17,16 @@ class LinkMetadataService {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 log.info("Starting OpenGraph fetch for URL: $url")
-                val connection = URI(url).toURL().openConnection()
-                connection.setRequestProperty("User-Agent", "Mozilla/5.0")
-                connection.connectTimeout = 5000
-                connection.readTimeout = 5000
+                val headers = mapOf(
+                    ApiConstants.HEADER_USER_AGENT to ApiConstants.DEFAULT_USER_AGENT
+                )
                 
-                val html = connection.inputStream.bufferedReader().use { it.readText() }
+                val html = NetworkClient.get(
+                    url = url,
+                    headers = headers,
+                    connectTimeoutMs = 5000,
+                    readTimeoutMs = 5000
+                )
                 
                 val titleRegex = "<title>(.*?)</title>".toRegex(RegexOption.IGNORE_CASE)
                 val title = titleRegex.find(html)?.groupValues?.get(1)?.trim()

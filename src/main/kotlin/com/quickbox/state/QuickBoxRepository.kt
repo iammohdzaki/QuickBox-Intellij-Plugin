@@ -12,5 +12,6 @@ interface QuickBoxRepository {
     fun updateLink(id: String, newUrl: String)
     fun updateLinkTitle(id: String, title: String)
     fun updateGistUrl(id: String, gistUrl: String)
+    fun syncGists(gists: List<QuickItem.Snippet>)
     fun deleteItem(id: String)
 }

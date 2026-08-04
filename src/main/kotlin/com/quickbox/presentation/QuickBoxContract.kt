@@ -11,9 +11,11 @@ data class QuickBoxUiState(
     val searchQuery: String = "",
     val scopeFilter: ScopeFilter = ScopeFilter.ALL,
     val sortFilter: SortFilter = SortFilter.RECENT,
-    val typeFilter: TypeFilter = TypeFilter.ALL,
+    val typeFilter: TypeFilter = TypeFilter.SNIPPETS,
     val isAdding: Boolean = false,
-    val addType: AddType = AddType.SNIPPET
+    val addType: AddType = AddType.SNIPPET,
+    val hasGitHubToken: Boolean = false,
+    val isSyncing: Boolean = false
 ) {
     val filteredItems: List<QuickItem>
         get() {
@@ -25,10 +27,10 @@ data class QuickBoxUiState(
             if (typeFilter != TypeFilter.ALL) {
                 result = result.filter { item ->
                     when (typeFilter) {
+                        TypeFilter.ALL -> true // Handled above, but compiler needs it for exhaustiveness if we don't use if
                         TypeFilter.GISTS -> item is QuickItem.Snippet && item.gistUrl != null
                         TypeFilter.SNIPPETS -> item is QuickItem.Snippet && item.gistUrl == null
                         TypeFilter.LINKS -> item is QuickItem.Link
-                        TypeFilter.ALL -> true
                     }
                 }
             }
@@ -58,7 +60,7 @@ data class QuickBoxUiState(
 enum class AddType { SNIPPET, LINK }
 enum class ScopeFilter { ALL, PROJECT, GLOBAL }
 enum class SortFilter { RECENT, OLDEST, A_Z }
-enum class TypeFilter { ALL, GISTS, SNIPPETS, LINKS }
+enum class TypeFilter { ALL, SNIPPETS, LINKS, GISTS }
 
 /**
  * Represents all possible actions a user can take in the UI.
@@ -76,4 +78,5 @@ sealed interface QuickBoxIntent {
     data class CopyItem(val text: String) : QuickBoxIntent
     data class OpenUrl(val url: String) : QuickBoxIntent
     object OpenSettings : QuickBoxIntent
+    object SyncGists : QuickBoxIntent
 }
