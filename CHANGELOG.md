@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-08-05
+
+### Added
+- Auto-sync Gists on startup and add a "Syncing..." loading state to the button.
+- Add "Open" buttons to Link cards and rename "Gist" to "Open" on Snippet cards.
+
+### Fixed
+- Authenticate raw Gist fetches to prevent rate-limit failures.
+- Fix failing UI tests related to TypeFilter.
+
 ## [1.0.0] - 2026-08-04
 
 ### Added
