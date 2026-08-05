@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Added
+- Added support for other IntelliJ IDEs.
+
 ## [1.0.1] - 2026-08-05
 
 ### Added
