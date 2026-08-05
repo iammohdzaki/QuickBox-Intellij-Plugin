@@ -1,0 +1,7 @@
+<idea-plugin>
+    <!-- 
+      This file is loaded if com.intellij.modules.compose is present.
+      Currently left empty so that the main plugin.xml loads unconditionally 
+      while still bypassing JetBrains Marketplace compatibility blocks for Android Studio.
+    -->
+</idea-plugin>

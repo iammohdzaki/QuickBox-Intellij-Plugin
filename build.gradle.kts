@@ -42,17 +42,11 @@ dependencies {
     testImplementation(libs.opentest4j)
     testImplementation(libs.hamcrest)
     testImplementation(libs.composeuitest)
-    testImplementation(libs.jewelstandalone)
     // TODO Remove once [https://youtrack.jetbrains.com/issue/JEWEL-1263] is fixed
     testRuntimeOnly("net.java.dev.jna:jna-platform:5.17.0")
     // It provides necessary Skiko runtime native binaries
     testImplementation(libs.skikoAwtRuntimeAll)
 
-    implementation(libs.jewelstandalone) {
-        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core")
-        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core-jvm")
-        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-jdk8")
-    }
 
     intellijPlatform {
         intellijIdea(providers.gradleProperty("platformVersion"))
@@ -60,6 +54,10 @@ dependencies {
         // Compose support dependencies
         @Suppress("UnstableApiUsage")
         composeUI()
+
+        bundledModule("intellij.platform.jewel.foundation")
+        bundledModule("intellij.platform.jewel.ui")
+        bundledModule("intellij.platform.jewel.ideLafBridge")
 
         // Plugin Dependencies. Uses `platformBundledPlugins` property from the gradle.properties file for bundled IntelliJ Platform plugins.
         bundledPlugins(providers.gradleProperty("platformBundledPlugins").map { it.split(',') })

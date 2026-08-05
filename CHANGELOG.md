@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-08-05
+
+### Fixed
+- Fixed a `java.lang.ExceptionInInitializerError` caused by incorrect Skiko runtime extraction in the IDE by migrating from the standalone Jewel theme to `intellij.platform.jewel.ideLafBridge`.
+- Fixed the plugin being marked as unsupported on Android Studio by providing a `config-file` for the optional `com.intellij.modules.compose` dependency, satisfying JetBrains Marketplace checks.
+
+## [1.0.2] - 2026-08-05
+
 ### Added
 - Added support for other IntelliJ IDEs.
 
