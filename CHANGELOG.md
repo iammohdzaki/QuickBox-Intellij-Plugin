@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-08-06
+
+### Changed
+- Aligned target platform version to `2025.2.6` (Build 252) and Jewel dependencies to `0.26.0-252.23892.409` for broader IDE compatibility.
+- Enabled automated Plugin Verifier checks during build.
+
+### Fixed
+- Fixed `java.lang.ExceptionInInitializerError` by migrating to the bundled `intellij.platform.jewel.ideLafBridge`.
+- Fixed Android Studio compatibility by configuring `config-file` for optional Compose dependency.
+
 ## [1.0.3] - 2026-08-05
 
 ### Fixed

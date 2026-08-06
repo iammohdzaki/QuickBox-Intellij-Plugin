@@ -123,7 +123,8 @@ intellijPlatform {
 
     pluginVerification {
         ides {
-            create(providers.gradleProperty("platformType"), providers.gradleProperty("platformVersion"))
+            recommended()
+            create("IU", providers.gradleProperty("platformVersion"))
         }
     }
 }
@@ -145,4 +146,4 @@ tasks {
 }
 
 // do not run Plugin Verifier in the template itself
-tasks.getByName("verifyPlugin").enabled = false
+// tasks.getByName("verifyPlugin").enabled = false
