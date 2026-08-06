@@ -36,7 +36,7 @@ import com.quickbox.presentation.QuickBoxViewModel
 import com.quickbox.ui.theme.AppTheme
 import com.quickbox.ui.components.*
 import com.quickbox.ui.utils.*
-import org.jetbrains.jewel.bridge.theme.SwingBridgeTheme
+import org.jetbrains.jewel.intui.standalone.theme.IntUiTheme
 import java.awt.Dimension
 import javax.swing.Action
 import javax.swing.JComponent
@@ -59,7 +59,7 @@ class QuickBoxAddDialog(
         return ComposePanel().apply {
             preferredSize = Dimension(500, 350)
             setContent {
-                SwingBridgeTheme {
+                IntUiTheme(isDark = AppTheme.isDark) {
                     AddDialogApp(viewModel, editItem) { close(OK_EXIT_CODE) }
                 }
             }

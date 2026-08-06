@@ -9,7 +9,9 @@
       Features full JetBrains-native syntax highlighting, dynamic themes, keyboard shortcuts, and one-click copy capabilities.
     ]]></description>
 
-    <depends optional="true" config-file="quickbox-compose.xml">com.intellij.modules.compose</depends>
+    <resource-bundle>messages.QuickBoxBundle</resource-bundle>
+
+    <depends>com.intellij.modules.compose</depends>
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">

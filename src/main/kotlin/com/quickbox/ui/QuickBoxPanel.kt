@@ -33,13 +33,13 @@ import com.quickbox.ui.components.SnippetCard
 import com.quickbox.ui.components.TabItem
 import com.quickbox.ui.theme.AppTheme
 import org.jetbrains.compose.resources.decodeToSvgPainter
-import org.jetbrains.jewel.bridge.theme.SwingBridgeTheme
+import org.jetbrains.jewel.intui.standalone.theme.IntUiTheme
 
 fun QuickBoxPanel(project: Project): ComposePanel {
     return ComposePanel().apply {
         val viewModel = project.service<QuickBoxViewModel>()
         setContent {
-            SwingBridgeTheme {
+            IntUiTheme(isDark = AppTheme.isDark) {
                 QuickBoxApp(
                     state = viewModel.state.collectAsState().value,
                     onIntent = viewModel::onIntent,
